@@ -5,7 +5,7 @@ Optimized for Azure F1 tier deployment
 """
 
 import tensorflow as tf
-import json
+import os
 
 print("=" * 60)
 print("TensorFlow Lite Conversion - MobileNetV2 Model")
@@ -36,7 +36,6 @@ with open("model.tflite", "wb") as f:
     f.write(tflite_model)
 
 # Calculate size
-import os
 h5_size = os.path.getsize("best_model.h5") / (1024**2)  # MB
 tflite_size = os.path.getsize("model.tflite") / (1024**2)  # MB
 
@@ -52,15 +51,15 @@ print("✅ TFLite model loaded successfully")
 print("\n" + "=" * 60)
 print("CONVERSION COMPLETE")
 print("=" * 60)
-print(f"\n📊 Size Comparison:")
+print("\n📊 Size Comparison:")
 print(f"   Original (best_model.h5):  {h5_size:.1f} MB")
 print(f"   Converted (model.tflite):  {tflite_size:.1f} MB")
 print(f"   Reduction: {(1 - tflite_size/h5_size)*100:.1f}%")
 
-print(f"\n🚀 Azure F1 Tier:")
-print(f"   F1 Storage Limit: 1GB")
+print("\n🚀 Azure F1 Tier:")
+print("   F1 Storage Limit: 1GB")
 print(f"   model.tflite: {tflite_size:.1f} MB ✅ Fits!")
-print(f"   TFLite Runtime: ~200MB\n")
+print("   TFLite Runtime: ~200MB\n")
 
 print("📝 Next steps:")
 print("   1. Commit model.tflite to Git")
